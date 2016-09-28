@@ -38,7 +38,7 @@ When you close (or terminate) a `Context`, it will close all the associated sock
 
 ## Examples
 
-### Ping? Pong!
+### Rep-Req
 
 ```clojure
 (let [rep (socket :rep "@tcp://*:*") ; bind to a random tcp port
@@ -49,4 +49,11 @@ When you close (or terminate) a `Context`, it will close all the associated sock
   (println (String. (recv! req))))
 ```
 
-`connect!` here gets the last endpoint of rep and connects to it.
+`connect!` here gets the last endpoint of the :rep socket and connects to it.
+
+### Pub-Sub
+
+(let [pub (socket :pub "@tcp://*:*")
+      sub (doto (socket :sub) (connect! pub) (subscribe! ""))]
+  (send! pub "propaganda")
+  (String. (recv! sub)))
