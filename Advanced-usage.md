@@ -1,3 +1,5 @@
+## Examples
+
 ### xsub-xpub
 
 ```clojure
@@ -16,3 +18,5 @@
         (assert (= (vec (map #(String. %) (recv-all-messages! s)))
                    msgs-s1)))))
 ```
+
+`proxy!` here emulates ZMQ_PROXY functionality using a pair of `core.async` pipes.
