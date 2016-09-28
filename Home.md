@@ -1,5 +1,5 @@
 ## Overview
-* [[Rationale]]
+* [[Architecture]]
 * [[Features]]
 * [[Tutorial]]
 * [[Advanced usage]]
