@@ -62,23 +62,17 @@ When you close (or terminate) a `Context`, it will close all the associated sock
 
 `subscribe!` with arg "" subscribes to all messages.
 
-### xsub-xpub
+### core.async integration
 
 ```clojure
-(let [xsub (socket :xsub "@tcp://*:*")
-        xpub (doto (socket :xpub "@tcp://*:*") (proxy! xsub))
-        pubs (vec (for [_ (range 5)]
-                    (doto (socket :pub) (connect! xsub))))
-        subs (vec (for [_ (range 10)]
-                    (doto (socket :sub)
-                      (connect! xpub)
-                      (subscribe! ""))))]
-    (doseq [[i s] (map-indexed vector pubs)] (send! s (str i)))
-    (Thread/sleep 100) ; give enough time for messages to pass
-    (let [msgs-s1 (vec (map #(String. %) (recv-all-messages! (first subs))))]
-      (doseq [s (rest subs)]
-        (assert (= (vec (map #(String. %) (recv-all-messages! s)))
-                   msgs-s1)))))
+(let [pull (socket :pull "@tcp://*:*")
+        push (doto (socket :push) (connect! pull))
+        ch   (chan)
+        term (go-loop []
+               (let [[v _] (alts! [ch (:out pull)])]
+                 (when v
+                   (println (String. v))
+                   (recur))))]
+    (send! push "from push")
+    (>!! ch "from chan"))
 ```
-
-`proxy!` here emulates ZMQ_PROXY functionality using a pair of `core.async` pipes.
