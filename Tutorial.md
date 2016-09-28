@@ -26,7 +26,7 @@ Output of the commands sent to `:ctl-in` is delivered here. It can be anything. 
 
 ### Utility functions
 
-While you can do everything using `:in`, `:out`, `:ctl-in` and `:ctl-out` channels, it is most likely more convenient to make use of some of the utility functions from the `utils` namespace.
+While you can do everything using `:in`, `:out`, `:ctl-in` and `:ctl-out` channels, it is often more convenient to make use of some of the utility functions from the `utils` namespace. Access to underlying channels is extremely important when you want to use `core.async` functionality directly.
 
 The utility functions have self-explanatory names and documentation is written in the source code, accessible with common development tools.
 
