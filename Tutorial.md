@@ -2,26 +2,31 @@
 
 Creating ZMQ sockets can often be performed with just one `socket` function call.
 
-
-
 Every `Socket` object has four channels associated with it: `:in`, `:out`, `:ctl-in` and `:ctl-out`.
 
 `:in` and `:ctl-in` are the way to communicate with the underlying ZMQ sockets. Those channels are meant only for outgoing commands and messages. You shall only send data to them.
 
 `:out` and `:ctl-out` are the way to get information out of the underlying ZMQ sockets. Those channels are meant only for incoming status replies and messages. You shall only receive from them.
 
-### :in
+#### :in
 
-Sending messages to `:in` delivers them to the underlying ZMQ socket for sending out. You can send byte-arrays, strings or collections of them by default (without transducers).
+Sending messages to `:in` delivers them to the underlying ZMQ socket for sending out. You can send byte-arrays, strings or collections of them by default (without transducers). If you send a collection it shall be considered as a multi-frame message.
 
-### :out
+#### :out
 
-Incoming messages from ZMQ sockets are delivered to :out channels. Data is 
+Incoming messages from ZMQ sockets are delivered to :out channels. Received data is byte-array for single-frame messages and collection of byte-arrays for multi-frame messages by default (without transducers).
 
+#### :ctl-in
 
+You can send arbitrary JZMQ socket manipulating functions with one parameter: the underlying `org.zeromq.ZMQ$Socket`. Those functions shall be executed in the ZMQ looping thread. Whenever you send a message to `:ctl-in`, you shall retrieve the return value from the `:ctl-out` socket.
 
+#### :ctl-out
 
+Output of the commands sent to `:ctl-in` is delivered here. It can be anything. :nil means nil.
 
+### Utility functions
 
+While you can do everything using `:in`, `:out`, `:ctl-in` and `:ctl-out` channels, it is most likely more convenient to make use of some of the utility functions from `utils` namespace.
 
-It's recommended that you use the API using `utils` tools but if you want to operate on `core.async` channel level, you are free to do so, of course.
+The utility functions have self-explanatory names and documentation is written in the source, accessible with common development tools.
+
