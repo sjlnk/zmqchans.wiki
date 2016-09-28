@@ -26,7 +26,12 @@ Output of the commands sent to `:ctl-in` is delivered here. It can be anything. 
 
 ### Utility functions
 
-While you can do everything using `:in`, `:out`, `:ctl-in` and `:ctl-out` channels, it is most likely more convenient to make use of some of the utility functions from `utils` namespace.
+While you can do everything using `:in`, `:out`, `:ctl-in` and `:ctl-out` channels, it is most likely more convenient to make use of some of the utility functions from the `utils` namespace.
 
-The utility functions have self-explanatory names and documentation is written in the source, accessible with common development tools.
+The utility functions have self-explanatory names and documentation is written in the source code, accessible with common development tools.
+
+### Resource management and performance
+
+All the sockets you create without specifying a `Context` object will be associated with the default `Context`: `*context*`. That is most likely sufficient unless you need finely grained control over IO resources and CPU scheduling. Each Context has own set of `injector-thread`, `zmq-thread` and underlying ZMQ context and sockets managed by it. If you have one socket dealing with huge messages while others are just passing small messages, it might be a good idea to move the big message passing socket to another `Context` to give the small sockets more CPU time. When you close a Context, it will close all the associated sockets automatically, so it can be used as an object lifetime management tool also.
+
 
