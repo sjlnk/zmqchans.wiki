@@ -53,7 +53,9 @@ When you close (or terminate) a `Context`, it will close all the associated sock
 
 ### Pub-Sub
 
+```clojure
 (let [pub (socket :pub "@tcp://*:*")
       sub (doto (socket :sub) (connect! pub) (subscribe! ""))]
   (send! pub "propaganda")
   (String. (recv! sub)))
+```
