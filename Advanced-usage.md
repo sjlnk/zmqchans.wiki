@@ -20,3 +20,7 @@
 ```
 
 `proxy!` here emulates ZMQ_PROXY functionality using a pair of `core.async` pipes.
+
+## More examples
+
+Please have a look at the tests. There are plenty of interesting examples, some of which are slightly advanced.
