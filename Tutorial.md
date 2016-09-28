@@ -32,6 +32,21 @@ The utility functions have self-explanatory names and documentation is written i
 
 ### Resource management and performance
 
-All the sockets you create without specifying a `Context` object will be associated with the default `Context`: `*context*`. That is most likely sufficient unless you need finely grained control over IO resources and CPU scheduling. Each Context has own set of `injector-thread`, `zmq-thread` and underlying ZMQ context and sockets managed by it. If you have one socket dealing with huge messages while others are just passing small messages, it might be a good idea to move the big message passing socket to another `Context` to give the small sockets more CPU time. When you close a Context, it will close all the associated sockets automatically, so it can be used as an object lifetime management tool also.
+All the sockets you create without specifying a `Context` object will be associated with the default `Context`: `*context*`. That is most likely sufficient unless you need finely grained control over IO resources and CPU scheduling. Each Context has own set of `injector-thread`, `zmq-thread` and underlying ZMQ context and sockets managed by it. If you have one socket dealing with huge messages while others are just passing small messages, it might be a good idea to move the big message passing socket to another `Context` to give the small sockets more CPU time.
 
+When you close (or terminate) a `Context`, it will close all the associated sockets automatically, so it can be used as an object lifetime management tool. Sockets don't need to be individually closed if their `Context` will be closed soon after.
 
+## Examples
+
+### Ping? Pong!
+
+```clojure
+(let [rep (socket :rep "@tcp://*:*") ; bind to a random tcp port
+      req (doto (socket :req) (connect! rep))] ; connect to rep socket
+  (send! req "ping?")
+  (println (String. (recv! rep)))
+  (send! rep "pong!")
+  (println (String. (recv! req))))
+```
+
+`connect!` here gets the last endpoint of rep and connects to it.
