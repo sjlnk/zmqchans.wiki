@@ -1,4 +1,4 @@
-For each context there is one injector thread (injector-thread), one ZMQ socket polling (zmq-thread) thread and arbitrary number of ZeroMQ sockets. In ordinary circumstances one context is enough for an application.
+For each context there is one injector thread (`injector-thread`), one ZMQ socket polling (`zmq-thread`) thread and arbitrary number of ZeroMQ sockets. In ordinary circumstances one context is enough for an application.
 
 `injector-thread` polls the input channels of each socket in the particular context and injects those messages to the `zmq-thread` using an internal signal only ZMQ socket. Injection data is passed by a `core.async` channel.
 
