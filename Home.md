@@ -2,3 +2,4 @@
 * [[Rationale]]
 * [[Features]]
 * [[Tutorial]]
+* [[Advanced Usage]]
